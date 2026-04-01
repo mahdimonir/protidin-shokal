@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #333333;
+  --primary: #e5001a;
+  --secondary: #4b5563;
+  --accent: #f5f5f5;
+  --border: #e0e0e0;
+  
+  /* Prothom Alo Specific */
+  --brand-black: #111111;
+  --meta-gray: #757575;
+  --dark-video: #1a1a1a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-brand-black: var(--brand-black);
+  --color-meta-gray: var(--meta-gray);
+  --color-dark-video: var(--dark-video);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-serif: var(--font-outfit), var(--font-noto-serif-bengali), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased selection:bg-primary/20 selection:text-primary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-black tracking-tight;
+    color: var(--brand-black);
+  }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media print {
+  header, footer, aside, .ad-slot, [class*="sticky"] {
+    display: none !important;
+  }
+  article { font-size: 12pt; }
+}
+
+.news-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.hover-red {
+  @apply transition-colors hover:text-[#c41e3a];
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-300  rounded-full;
+}
+
+/* 
+  Print Styles
+  Provides a clean, reader-friendly layout when printing articles.
+*/
+@media print {
+  /* Hide UI elements */
+  nav, header, footer, aside, button, iframe, 
+  .share-bar, .reactions-section, .comments-section,
+  .breaking-ticker, .reading-progress, .ad-slot, .regional-filter {
+    display: none !important;
+  }
+
+  /* Reset backgrounds and colors for ink saving */
+  * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure main content takes full width */
+  body, main, article, .news-container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Typography adjustments for print */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    color: #000 !important;
+  }
+
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Handle images */
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  /* Print link URLs next to links */
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 80%;
+    word-wrap: break-word;
+  }
+  
+  /* Exclude internal or javascript links from printing URLs */
+  a[href^="javascript:"]:after,
+  a[href^="#"]:after,
+  a[href^="/"]:after {
+    content: "";
+  }
+}
+
+/* ==========================================================================
+   Google Translate Overrides — Nuclear Edition
+   CSS is a backstop; the real work is done by MutationObserver in Navbar.tsx
+   ========================================================================== */
+
+/* Kill every possible form of Google's injected banner */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-tooltip-content,
+.goog-te-gadget,
+.goog-te-gadget-simple,
+.goog-te-gadget-icon,
+.goog-te-menu-value,
+.goog-te-ftab-float,
+.goog-te-spinner {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  z-index: -9999 !important;
+}
+
+/* Prevent Google from pushing body down */
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Remove yellow/blue text highlight on hover over translated text */
+.goog-text-highlight {
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+/* Prevent Google overriding our font with <font face="..."> tags */
+font[face] {
+  font-family: inherit !important;
+}
+
+/* VIP: stop pointer cursor on translated words */
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf-ti6hGc {
+  display: none !important;
+}

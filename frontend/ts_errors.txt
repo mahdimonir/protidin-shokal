@@ -1,0 +1,20 @@
+src/app/author/[slug]/page.tsx(11,51): error TS2551: Property 'author' does not exist on type 'Article'. Did you mean 'authorId'?
+src/app/author/[slug]/page.tsx(12,37): error TS2551: Property 'author' does not exist on type 'Article'. Did you mean 'authorId'?
+src/app/author/[slug]/page.tsx(41,104): error TS2551: Property 'category' does not exist on type 'Article'. Did you mean 'categoryId'?
+src/app/author/[slug]/page.tsx(43,85): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/app/latest/page.tsx(9,32): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/app/latest/page.tsx(9,68): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/app/latest/page.tsx(42,71): error TS2551: Property 'category' does not exist on type 'Article'. Did you mean 'categoryId'?
+src/app/latest/page.tsx(45,53): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/app/page.tsx(95,36): error TS2551: Property 'category' does not exist on type 'Article'. Did you mean 'categoryId'?
+src/app/page.tsx(100,89): error TS2339: Property 'excerpt' does not exist on type 'Article'.
+src/app/tag/[tag]/page.tsx(48,78): error TS2339: Property 'excerpt' does not exist on type 'Article'.
+src/app/tag/[tag]/page.tsx(49,87): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/components/home/CategorySection.tsx(43,15): error TS2339: Property 'excerpt' does not exist on type 'Article'.
+src/components/home/CategorySection.tsx(44,74): error TS2339: Property 'excerpt' does not exist on type 'Article'.
+src/components/home/CategorySection.tsx(65,87): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/components/home/MostRead.tsx(22,45): error TS2339: Property 'viewCount' does not exist on type 'Article'.
+src/components/home/MostRead.tsx(22,66): error TS2339: Property 'viewCount' does not exist on type 'Article'.
+src/components/home/MostRead.tsx(64,79): error TS2551: Property 'category' does not exist on type 'Article'. Did you mean 'categoryId'?
+src/components/home/MostRead.tsx(66,87): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/components/home/RegionalFilter.tsx(27,36): error TS2551: Property 'category' does not exist on type 'Article'. Did you mean 'categoryId'?

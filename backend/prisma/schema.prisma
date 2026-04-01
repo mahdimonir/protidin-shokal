@@ -1,0 +1,122 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  EDITOR
+  ADMIN
+}
+
+model User {
+  id             String    @id @default(uuid())
+  email          String    @unique
+  username       String    @unique
+  password       String
+  name           String?
+  role           Role      @default(USER)
+  isTwoFactorEnabled Boolean @default(false)
+  profileImage   String?
+  bio            String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  articles       Article[] @relation("AuthorToArticles")
+  comments       Comment[]
+  bookmarks      Bookmark[]
+}
+
+model Author {
+  id          String    @id @default(uuid())
+  name        String
+  bnName      String
+  bio         String?
+  bnBio       String?
+  image       String?
+  designation String?
+  articles    Article[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  bnName    String    @unique
+  slug      String    @unique
+  articles  Article[]
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Article {
+  id            String    @id @default(uuid())
+  title         String
+  bnTitle       String
+  slug          String    @unique
+  summary       String?
+  bnSummary     String?
+  content       String    @db.Text
+  bnContent     String    @db.Text
+  featuredImage String?
+  isPublished   Boolean   @default(false)
+  isBreaking    Boolean   @default(false)
+  isFeatured    Boolean   @default(false)
+  views         Int       @default(0)
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  authorId      String
+  author        Author    @relation(fields: [authorId], references: [id])
+  
+  userId        String?
+  user          User?     @relation("AuthorToArticles", fields: [userId], references: [id])
+
+  categoryId    String
+  category      Category  @relation(fields: [categoryId], references: [id])
+
+  comments      Comment[]
+  tags          Tag[]     @relation("ArticleToTag")
+  bookmarks     Bookmark[]
+}
+
+model Comment {
+  id          String    @id @default(uuid())
+  content     String
+  isApproved  Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+
+  articleId   String
+  article     Article   @relation(fields: [articleId], references: [id])
+}
+
+model Tag {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  bnName    String    @unique
+  articles  Article[] @relation("ArticleToTag")
+}
+
+model Bookmark {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, articleId])
+}

@@ -1,0 +1,8 @@
+src/app/author/[slug]/page.tsx(11,51): error TS2551: Property 'author' does not exist on type 'Article'. Did you mean 'authorId'?
+src/app/author/[slug]/page.tsx(12,37): error TS2551: Property 'author' does not exist on type 'Article'. Did you mean 'authorId'?
+src/app/author/[slug]/page.tsx(41,104): error TS2551: Property 'category' does not exist on type 'Article'. Did you mean 'categoryId'?
+src/app/author/[slug]/page.tsx(43,85): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/app/latest/page.tsx(9,32): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/app/latest/page.tsx(9,68): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
+src/app/latest/page.tsx(42,71): error TS2551: Property 'category' does not exist on type 'Article'. Did you mean 'categoryId'?
+src/app/latest/page.tsx(45,53): error TS2551: Property 'publishedAt' does not exist on type 'Article'. Did you mean 'publishDate'?
